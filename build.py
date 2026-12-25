@@ -1,9 +1,15 @@
 """Construit les pages du site : python3 build.py
 
 L'identité légale vient des variables LEGAL_NAME, LEGAL_SIREN, LEGAL_ADDRESS et LEGAL_CONTACT_EMAIL.
+Les gabarits de l'accueil et des tutoriels sont dans src/, les articles dans articles.py.
 """
+import json
 import os
+import re
+from html import escape
 from pathlib import Path
+
+from articles import ARTICLES
 
 NOM = os.environ["LEGAL_NAME"]
 MAIL = os.environ["LEGAL_CONTACT_EMAIL"]
@@ -11,80 +17,112 @@ ADRESSE = os.environ.get("LEGAL_ADDRESS", "")
 SIREN = os.environ["LEGAL_SIREN"]
 SIREN = " ".join(SIREN[i:i + 3] for i in range(0, 9, 3))
 MAJ = "25 décembre 2026"
-URL = "https://xsma-l.github.io/lokayi-site/"
+JOUR = "2026-12-25"
+URL = "https://lokayi.app/"
+# À passer à True le jour où l'application est disponible sur les deux stores.
+SORTIE = False
+APPLE = "https://apps.apple.com/app/id6830664876"
+GOOGLE = "https://play.google.com/store/apps/details?id=com.lokayi.app"
 lien_mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
 situe = f", {ADRESSE}, France" if ADRESSE else ""
 
 PAGES = []
+Path("blog").mkdir(exist_ok=True)
 
 
-def page(nom, titre, desc, corps, accueil=False):
-    PAGES.append("" if accueil else nom)
-    contenu = corps if accueil else f'<main class="texte"><h1>{titre}</h1>{corps}</main>'
-    onglet = titre if accueil else f"{titre} · Lokayi"
+def insecables(html):
+    """Espaces insécables de la typographie française, dans le texte seulement."""
+    return re.sub(r">[^<]+", lambda m: re.sub(r" ([:;?!»])", "\u00a0\\1", m[0]).replace("« ", "«\u00a0"), html)
+
+
+def page(nom, titre, desc, corps, type_="texte", scripts=(), donnees=None, css=""):
+    """type_ : « texte » met le contenu en colonne avec un titre ; « large » laisse le corps tel quel."""
+    adresse = URL + ("" if nom == "index.html" else nom)
+    PAGES.append(adresse)
+    contenu = f'<main id="contenu">{corps}</main>' if type_ == "large" else f'<main id="contenu" class="texte">{corps if type_ == "article" else f"<h1>{titre}</h1>{corps}"}</main>'
+    contenu = insecables(contenu)
+    onglet = titre if "Lokayi" in titre else f"{titre} · Lokayi"
+    ld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n' if donnees else ""
+    js = "".join(f'<script src="/assets/{s}.js"></script>' for s in scripts)
     Path(nom).write_text(f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{onglet}</title>
-<meta name="description" content="{desc}">
-<meta name="theme-color" content="#0A6E5C">
-<meta property="og:title" content="{onglet}">
-<meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
+<meta name="description" content="{escape(desc)}">
+<meta name="theme-color" content="#00382E">
+<meta property="og:title" content="{escape(titre)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:type" content="{'article' if type_ == 'article' else 'website'}">
+<meta property="og:url" content="{adresse}">
+<meta property="og:image" content="{URL}assets/partage.png">
 <meta property="og:locale" content="fr_FR">
-<link rel="canonical" href="{URL}{'' if accueil else nom}">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preload" href="assets/titres.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-</head>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{adresse}">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/gabarito-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">{css}
+{ld}</head>
 <body>
-<header class="entete"><a class="marque" href="index.html"><img src="assets/logo-mark.png" alt="" width="36" height="36">Lokayi</a>
-<nav><a href="index.html#fonctions">L'application</a><a href="support.html">Aide</a></nav></header>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header><div class="in"><a class="lg" href="/"><img src="/assets/logo-mark.png" alt="" width="38" height="38">Lokayi</a><nav aria-label="Navigation principale"><a href="/tutoriels.html">Tutoriels</a><a href="/#locataires">Locataires</a><a href="/blog.html">Blog</a><a href="/support.html">Aide</a></nav><a class="bt l" href="/#acces">Demander un accès</a></div></header>
 {contenu}
-<footer><div class="large pied"><p><strong>Lokayi</strong><br>Gérez. Payez. Habitez.</p>
-<nav aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions d'utilisation</a><a href="suppression-compte.html">Supprimer mon compte</a><a href="support.html">Aide et contact</a><a href="mentions-legales.html">Mentions légales</a></nav></div></footer>
-</body>
+<footer class="band" style="padding-block:36px"><div class="in"><div><b style="font:800 24px Gabarito,sans-serif;color:#fff">Lokayi</b><br>Gérez. Payez. Habitez.</div><nav aria-label="Informations légales"><a href="/support.html">Aide et contact</a><a href="/confidentialite.html">Confidentialité</a><a href="/conditions.html">Conditions</a><a href="/suppression-compte.html">Supprimer mon compte</a><a href="/mentions-legales.html">Mentions légales</a></nav></div></footer>
+{js}</body>
 </html>
 """, encoding="utf-8")
 
 
-ACCUEIL = """
-<main>
-<section class="hero large">
-<div><h1>Fini le cahier de loyers.</h1>
-<p class="chapeau">Lokayi réunit vos immeubles, vos loyers et vos quittances sur votre téléphone. Vous et votre locataire voyez la même chose.</p>
-<p class="actions"><a class="bouton" href="#acces">Demander mon accès</a><a class="bouton vide" href="#etapes">Voir comment ça marche</a></p>
-<p class="note">Gratuit pour les locataires, toujours.</p></div>
-<div class="quittance" role="img" aria-label="Exemple de quittance de loyer de 250.000 FCFA pour Saly Résidence, avec tampon et signature">
-<div class="q-tete"><b>Saly Résidence</b><span>Cocody, Abidjan</span></div>
-<p class="q-titre">Quittance de loyer</p><p class="q-mois">Décembre 2026</p>
-<dl><div><dt>Locataire</dt><dd>Awa Koné</dd></div><div><dt>Logement</dt><dd>Appartement A2</dd></div><div><dt>Loyer</dt><dd>235.000 FCFA</dd></div><div><dt>Charges</dt><dd>15.000 FCFA</dd></div><div class="q-total"><dt>Payé</dt><dd>250.000 FCFA</dd></div></dl>
-<div class="q-bas"><svg class="q-signe" viewBox="0 0 120 50" aria-hidden="true"><path d="M4 34c12-26 22-30 20-12s-8 20 4 6 14-14 14-2 8 6 14-4 8-8 10 2 10 4 16-4 14-6 34-2" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></svg>
-<svg class="q-tampon" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#0A6E5C"><circle cx="60" cy="60" r="56" stroke-width="3"/><circle cx="60" cy="60" r="36" stroke-width="1.5"/></g><path id="arc" d="M18 60a42 42 0 0 1 84 0" fill="none"/><text font-size="11" font-weight="700" fill="#0A6E5C" letter-spacing="1"><textPath href="#arc" startOffset="50%" text-anchor="middle">SALY RÉSIDENCE</textPath></text><text x="60" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#0A6E5C">PAYÉ</text></svg></div>
-</div>
-</section>
-<section class="pale" id="etapes"><div class="large"><h2>Du logement à la quittance</h2>
-<ol class="etapes"><li><h3>Vous ajoutez vos immeubles</h3><p>Chaque logement a son loyer, ses charges et sa date de paiement.</p></li>
-<li><h3>Vous invitez votre locataire</h3><p>Il reçoit une invitation et se connecte avec un code. Aucun mot de passe à retenir.</p></li>
-<li><h3>Il déclare, vous validez</h3><p>Le locataire indique son paiement Orange Money, Wave, Djamo ou en espèces. Vous confirmez, la quittance est prête.</p></li></ol></div></section>
-<section class="large" id="fonctions"><h2>Tout ce qui se passe dans le logement</h2>
-<div class="fonctions"><div><h3>Loyers et arriérés</h3><p>Payé, en attente ou impayé : vous le voyez mois par mois, paiements partiels compris.</p></div>
-<div><h3>Quittances PDF</h3><p>Avec l'en-tête de l'immeuble, votre signature et votre tampon. Elles se partagent en un geste.</p></div>
-<div><h3>Messages vocaux</h3><p>Parlez au lieu d'écrire. Les photos aussi passent dans la conversation.</p></div>
-<div><h3>Demandes d'intervention</h3><p>Le locataire signale un problème avec une photo, et suit la réponse.</p></div>
-<div><h3>Documents</h3><p>Baux, pièces et justificatifs rangés par logement et par locataire.</p></div>
-<div><h3>Propriétaire adjoint</h3><p>Une personne de confiance suit la gestion sans utiliser votre compte.</p></div></div></section>
-<section class="plein" id="acces"><div class="large"><h2>Propriétaire en Côte d'Ivoire ?</h2>
-<p>Lokayi fonctionne sur invitation. Faites votre demande depuis l'application ou par e-mail, en indiquant votre nom et le nombre de logements à gérer. Chaque demande est étudiée.</p>
-<p><a class="bouton clair" href="mailto:@MAIL@">Écrire pour demander un accès</a></p>
-<p class="note">Locataire ? Votre propriétaire vous invite directement depuis l'application.</p></div></section>
-</main>""".replace("@MAIL@", MAIL)
+def ecrire(sujet):
+    return f'mailto:{MAIL}?subject={sujet.replace(" ", "%20").replace("è", "%C3%A8")}'
 
+
+DESSINS = json.loads(Path("src/dessins.json").read_text(encoding="utf-8"))
+
+
+def cartes(n, niveau="h3"):
+    return "".join(
+        f'<a href="/{a[0]}"><svg viewBox="0 0 380 220" aria-hidden="true"><rect width="380" height="220" fill="{d[2]}"/>{d[3]}</svg><{niveau} class="h3">{d[0]}</{niveau}><p>{d[1]}</p></a>'
+        for a, d in list(zip(ARTICLES, DESSINS))[:n])
+
+
+if SORTIE:
+    ACCES = f'<p style="margin:16px auto 28px;font-size:19px">Installez Lokayi et faites votre demande d\'accès depuis l\'écran de connexion.</p><div class="ac" style="justify-content:center"><a class="bt l" href="{APPLE}">App Store</a><a class="bt l" href="{GOOGLE}">Google Play</a></div>'
+else:
+    ACCES = f'<p style="margin:16px auto 28px;font-size:19px">Lokayi arrive bientôt sur l\'App Store et Google Play. Écrivez-nous votre nom, votre numéro WhatsApp et le nombre de logements à gérer : votre accès sera étudié avant l\'ouverture.</p><div class="ac" style="justify-content:center"><a class="bt l" href="{ecrire("Demande d’accès Lokayi".replace("’", "%27"))}">Écrire pour demander un accès</a></div><p style="margin:22px auto 0;color:#CFE6DF">Vous êtes locataire ? C\'est votre propriétaire qui vous invite.</p>'
+
+accueil = Path("src/accueil.html").read_text(encoding="utf-8").replace("@CARTES@", cartes(3)).replace("@ACCES@", ACCES)
 page("index.html", "Lokayi : gestion locative en Côte d'Ivoire",
      "Suivez les loyers, éditez les quittances et échangez avec vos locataires depuis votre téléphone. Pour les propriétaires et locataires de Côte d'Ivoire.",
-     ACCUEIL, accueil=True)
+     accueil, "large", ("ecrans", "accueil"),
+     {"@context": "https://schema.org", "@graph": [
+         {"@type": "Organization", "@id": URL + "#org", "name": "Lokayi", "url": URL, "logo": URL + "assets/logo-mark.png", "email": MAIL},
+         {"@type": "WebSite", "name": "Lokayi", "url": URL, "inLanguage": "fr", "publisher": {"@id": URL + "#org"}}]})
+
+TUTOS = json.loads(Path("src/tutoriels.json").read_text(encoding="utf-8"))
+etapes = "".join(
+    f'<div><h3>{t}</h3>' + "".join(f'<details><summary>{c}</summary><ol>{"".join(f"<li>{e}</li>" for e in es)}</ol></details>' for c, es in TUTOS[k]) + "</div>"
+    for k, t in (("p", "Propriétaire"), ("l", "Locataire")))
+page("tutoriels.html", "Apprendre à utiliser Lokayi",
+     "Tutoriels pas à pas : ajouter un immeuble, inviter un locataire, valider un loyer, signer une quittance, déclarer un paiement ou signaler une panne.",
+     Path("src/tutoriels.html").read_text(encoding="utf-8")
+     + f'<section class="band"><div class="in"><h2>Toutes les étapes par écrit</h2><div class="tlst">{etapes}</div><p class="gris" style="margin-top:34px">Écrans redessinés d\'après l\'application. Les noms, les numéros et les montants sont des exemples.</p></div></section>',
+     "large", ("ecrans", "tutoriels"), css='<link rel="stylesheet" href="/tutoriels.css">')
+
+page("blog.html", "Louer en Côte d'Ivoire, sans se tromper",
+     "Avance et caution, quittance, bail, état des lieux, loyer en retard : des réponses courtes et des modèles à copier pour louer en Côte d'Ivoire.",
+     f'<section class="band nuit"><div class="in"><h1>Louer en Côte d\'Ivoire, sans se tromper</h1><p style="margin-top:18px;font-size:19px;color:#CFE6DF">Des réponses courtes, des modèles à copier et des calculs déjà faits.</p></div></section><section class="band"><div class="in"><div class="bl" style="margin-top:0">{cartes(6, "h2")}</div></div></section>',
+     "large")
+
+for nom, titre, desc, corps, source in ARTICLES:
+    page(nom, titre, desc,
+         f'<p style="margin:0 0 18px"><a href="/blog.html">← Tous les articles</a></p><article><h1>{titre}</h1>{corps}<p style="margin-top:28px"><a class="bt" href="/#acces">Découvrir Lokayi</a></p><p class="fin-art">Mis à jour le {MAJ}. {source}</p></article>',
+         "article", ("avance",) if "avance" in nom else (),
+         {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": desc, "inLanguage": "fr",
+          "datePublished": JOUR, "dateModified": JOUR, "image": URL + "assets/partage.png", "mainEntityOfPage": URL + nom,
+          "author": {"@type": "Organization", "name": "Lokayi", "url": URL}, "publisher": {"@type": "Organization", "name": "Lokayi", "url": URL}})
 
 page("confidentialite.html", "Politique de confidentialité",
      "Quelles données Lokayi utilise, pourquoi, combien de temps et comment exercer vos droits.", f"""
@@ -146,6 +184,7 @@ page("suppression-compte.html", "Supprimer mon compte Lokayi",
 <h2>Fermer sans supprimer</h2><p>La fermeture bloque l'utilisation du compte sans rien effacer. Vous pouvez toujours vous connecter pour consulter et télécharger vos documents. Pour rouvrir le compte, écrivez-nous.</p>""")
 
 page("support.html", "Aide et contact", "Réponses aux questions fréquentes et contact de l'assistance Lokayi.", f"""
+<p>Pour apprendre à utiliser l'application, suivez les <a href="/tutoriels.html">tutoriels pas à pas</a>.</p>
 <p>Une question ou un problème ? Écrivez à {lien_mail} en indiquant votre nom et, si possible, une capture d'écran.</p>
 <h2>Questions fréquentes</h2>
 <h3>Je ne reçois pas mon code de connexion</h3><p>Le code arrive par WhatsApp. Vérifiez le numéro et l'indicatif du pays : ce doit être le numéro de votre invitation, et WhatsApp doit y être installé. Attendez une minute avant de demander un nouveau code.</p>
@@ -161,7 +200,10 @@ page("mentions-legales.html", "Mentions légales", "Éditeur et hébergeur du si
 <h2>Hébergement</h2><p>Site : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Données de l'application : Supabase, région Irlande.</p>
 <h2>Données personnelles</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Pour l'application, consultez la <a href="confidentialite.html">politique de confidentialité</a>.</p>""")
 
+Path("CNAME").write_text("lokayi.app\n")
 Path("robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n")
 Path("sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"<url><loc>{URL}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
+    + "".join(f"<url><loc>{p}</loc><lastmod>{JOUR}</lastmod></url>\n" for p in PAGES) + "</urlset>\n")
+page("404.html", "Page introuvable", "Cette page n'existe pas ou a changé d'adresse.",
+     '<p>Cette page n\'existe pas ou a changé d\'adresse.</p><p><a class="bt" href="/">Retour à l\'accueil</a></p>')

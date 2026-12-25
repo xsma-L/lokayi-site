@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://xsma-l.github.io/lokayi-site/</loc></url>
-<url><loc>https://xsma-l.github.io/lokayi-site/confidentialite.html</loc></url>
-<url><loc>https://xsma-l.github.io/lokayi-site/conditions.html</loc></url>
-<url><loc>https://xsma-l.github.io/lokayi-site/suppression-compte.html</loc></url>
-<url><loc>https://xsma-l.github.io/lokayi-site/support.html</loc></url>
-<url><loc>https://xsma-l.github.io/lokayi-site/mentions-legales.html</loc></url>
+<url><loc>https://lokayi.app/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/tutoriels.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog/avance-et-caution.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog/quittance-de-loyer.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog/gerer-depuis-l-etranger.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog/loyer-en-retard.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog/etat-des-lieux.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/blog/bail-d-habitation.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/confidentialite.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/conditions.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/suppression-compte.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/support.html</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://lokayi.app/mentions-legales.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

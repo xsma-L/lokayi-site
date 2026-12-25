@@ -1,0 +1,210 @@
+{
+ "p": [
+  [
+   "Demander son accès",
+   [
+    "Sur le premier écran, touchez « Demander l'accès propriétaire ».",
+    "Écrivez votre prénom.",
+    "Puis votre nom.",
+    "Ajoutez votre adresse e-mail.",
+    "Entrez votre numéro WhatsApp : il servira à vous connecter.",
+    "Indiquez combien de logements vous gérez.",
+    "Touchez « Envoyer ma demande ».",
+    "C'est envoyé. Vous êtes prévenu dès que votre accès est activé."
+   ]
+  ],
+  [
+   "Se connecter",
+   [
+    "Entrez le numéro WhatsApp donné dans votre demande.",
+    "Touchez « Recevoir le code sur WhatsApp ».",
+    "Ouvrez WhatsApp, lisez le code, puis tapez-le ici.",
+    "Touchez « Vérifier le code ».",
+    "Vous êtes connecté. Aucun mot de passe à retenir."
+   ]
+  ],
+  [
+   "Ajouter un immeuble",
+   [
+    "Touchez « Ajouter un immeuble ».",
+    "Donnez-lui un nom.",
+    "Écrivez la rue.",
+    "Puis la commune.",
+    "Et la ville.",
+    "Touchez + jusqu'au nombre de logements. Ici, trois.",
+    "Touchez « Créer l'immeuble ».",
+    "Les trois logements sont créés. Ouvrez-les pour régler le nom et le loyer."
+   ]
+  ],
+  [
+   "Ajouter un logement",
+   [
+    "Ouvrez votre immeuble.",
+    "Touchez le bouton + en bas à droite.",
+    "Donnez un nom au logement.",
+    "Écrivez le loyer mensuel.",
+    "Choisissez le jour où le loyer est dû. Vous pourrez ensuite mettre une tranche, par exemple du 1 au 5.",
+    "Touchez « Créer le logement ».",
+    "Le nouveau logement apparaît dans la liste."
+   ]
+  ],
+  [
+   "Fixer une tranche de paiement",
+   [
+    "Ouvrez le logement.",
+    "Touchez « Modifier », à côté de Loyers et paiements.",
+    "Choisissez le premier jour où le locataire peut payer.",
+    "Puis le dernier jour. Laissez le tiret si vous voulez un seul jour précis.",
+    "Touchez « Enregistrer ».",
+    "Votre locataire peut maintenant payer du 1 au 5 de chaque mois."
+   ]
+  ],
+  [
+   "Dire comment on vous paie",
+   [
+    "Touchez « Plus », en bas à droite.",
+    "Ouvrez votre profil.",
+    "Touchez « Moyens de paiement ».",
+    "Touchez « Ajouter un moyen de paiement ».",
+    "Choisissez par exemple Orange Money.",
+    "Écrivez le numéro qui reçoit l'argent.",
+    "Touchez « Enregistrer ». Vos locataires verront ce numéro."
+   ]
+  ],
+  [
+   "Ajouter un locataire",
+   [
+    "Ouvrez le logement à louer.",
+    "Touchez « Inviter un locataire ».",
+    "Écrivez son prénom.",
+    "Puis son nom.",
+    "Entrez son numéro WhatsApp. Vérifiez-le bien : c'est avec lui qu'il se connectera.",
+    "Choisissez le premier loyer : au prorata, ou plein tarif.",
+    "Touchez « Inviter par WhatsApp ».",
+    "WhatsApp s'ouvre avec le message déjà écrit. Touchez Envoyer.",
+    "Le logement attend maintenant la connexion de votre locataire."
+   ]
+  ],
+  [
+   "Valider et signer",
+   [
+    "Un paiement est déclaré ? Touchez « Paiements ».",
+    "Ouvrez le paiement en attente.",
+    "Vérifiez que l'argent est bien arrivé, puis touchez « Valider le paiement ».",
+    "Touchez « Générer et signer ».",
+    "Signez avec le doigt dans le cadre.",
+    "Touchez « Signer et générer la quittance ».",
+    "La quittance est prête, et votre locataire est prévenu."
+   ]
+  ],
+  [
+   "Gérer les demandes",
+   [
+    "Touchez « Plus ».",
+    "Le chiffre indique les demandes à traiter. Touchez « Demandes ».",
+    "Ouvrez la demande pour lire les détails.",
+    "Regardez la photo envoyée par le locataire.",
+    "Touchez « Prendre en charge ». Votre locataire est prévenu.",
+    "Une fois la réparation faite, touchez « Marquer résolu ».",
+    "La demande est close, et vous en gardez la trace."
+   ]
+  ],
+  [
+   "Faire une annonce",
+   [
+    "Ouvrez l'immeuble concerné.",
+    "Touchez le mégaphone, en haut à droite.",
+    "Donnez un titre court.",
+    "Écrivez votre message.",
+    "Touchez « Envoyer à tous les locataires ».",
+    "Tous les locataires de l'immeuble sont prévenus en même temps."
+   ]
+  ],
+  [
+   "Ajouter un adjoint",
+   [
+    "Touchez « Plus ».",
+    "Ouvrez votre profil.",
+    "Touchez « Propriétaire adjoint ».",
+    "Entrez le numéro WhatsApp de la personne de confiance.",
+    "Touchez + pour l'inviter.",
+    "Elle pourra tout suivre, sans rien pouvoir modifier."
+   ]
+  ]
+ ],
+ "l": [
+  [
+   "Créer son compte",
+   [
+    "Ouvrez le message de votre propriétaire et touchez le lien pour installer l'application.",
+    "Entrez votre numéro WhatsApp, celui qui a reçu l'invitation.",
+    "Touchez « Recevoir le code sur WhatsApp ».",
+    "Lisez le code dans WhatsApp, puis tapez-le ici.",
+    "Touchez « Vérifier le code ».",
+    "Votre compte est prêt : vous voyez votre logement et votre loyer."
+   ]
+  ],
+  [
+   "Déclarer un paiement",
+   [
+    "Vous avez payé votre loyer ? Touchez « Déclarer un paiement ».",
+    "Choisissez le moyen que vous avez utilisé.",
+    "Vérifiez le montant. Si vous avez payé une partie, corrigez-le.",
+    "Touchez « J'ai payé ».",
+    "Votre propriétaire est prévenu. Il vérifie, puis il valide."
+   ]
+  ],
+  [
+   "Retrouver ses quittances",
+   [
+    "Touchez « Reçus », en bas de l'écran.",
+    "Touchez la flèche du mois voulu.",
+    "Votre quittance s'ouvre. Vous pouvez l'enregistrer ou l'envoyer."
+   ]
+  ],
+  [
+   "Signaler une panne",
+   [
+    "Touchez « Mes demandes ».",
+    "Touchez le bouton +.",
+    "Choisissez la catégorie, par exemple Plomberie.",
+    "Indiquez la priorité.",
+    "Expliquez le problème en une phrase.",
+    "Touchez « Ajouter une photo ».",
+    "Choisissez « Prendre une photo », ou prenez-en une dans votre galerie.",
+    "Cadrez bien le problème, puis prenez la photo.",
+    "Recadrez si besoin, puis touchez « Valider ».",
+    "Touchez « Envoyer la demande ».",
+    "C'est parti : votre propriétaire reçoit la description et la photo."
+   ]
+  ],
+  [
+   "Suivre sa demande",
+   [
+    "Touchez « Mes demandes ».",
+    "« Envoyé » : votre propriétaire a reçu la demande.",
+    "« En cours » : il s'en occupe. Vous recevez une notification.",
+    "« Résolu » : la réparation est faite."
+   ]
+  ],
+  [
+   "Lire les annonces",
+   [
+    "Touchez « Notifs », en bas de l'écran.",
+    "Les annonces de votre propriétaire arrivent ici, avec vos paiements validés."
+   ]
+  ],
+  [
+   "Envoyer un message",
+   [
+    "Touchez « Messages ».",
+    "Écrivez votre message.",
+    "Touchez la flèche pour l'envoyer.",
+    "Vous préférez parler ? Touchez le micro, puis parlez.",
+    "Touchez la flèche pour envoyer votre vocal.",
+    "Pour envoyer une photo, touchez l'image à gauche.",
+    "Écrit, vocal ou photo : votre propriétaire reçoit tout au même endroit."
+   ]
+  ]
+ ]
+}
