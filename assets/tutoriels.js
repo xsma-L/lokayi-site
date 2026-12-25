@@ -104,6 +104,9 @@ $("et").onclick=x=>{const t=x.target.closest("button");if(t){va(c,+t.dataset.i,r
 $("lire").onclick=()=>{if(run)return stop();run=1;last=performance.now();$("lire").textContent="Pause";requestAnimationFrame(tic)};
 $("ap").onclick=()=>{if(e<C[r][c][1].length-1)va(c,e+1,run?0:1.15);else if(c<C[r].length-1)va(c+1,0,run?0:1.15)};
 $("av").onclick=()=>{if(e)va(c,e-1,run?0:1.15);else if(c)va(c-1,0,run?0:1.15)};
-const ro=new ResizeObserver(()=>{cle="";pose()});const h=()=>location.hash==="#locataire"?"l":"p";role(h());addEventListener("hashchange",()=>role(h()));ro.observe($("scene"));
+const ro=new ResizeObserver(()=>{cle="";pose()});// #locataire, #proprietaire, ou le titre d'un chapitre : #ajouter-un-immeuble
+const cible=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const ouvrir=()=>{const h=location.hash.slice(1);for(const k of ["p","l"]){const i=C[k].findIndex(x=>cible(x[0])===h);if(i>=0){role(k);va(i,0,1.15);return}}role(h==="locataire"?"l":"p")};
+ouvrir();addEventListener("hashchange",ouvrir);ro.observe($("scene"));
 document.fonts?.ready.then(()=>{cle="";pose()});
 }
