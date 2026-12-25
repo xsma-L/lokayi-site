@@ -3,6 +3,7 @@
 L'identité légale vient des variables LEGAL_NAME, LEGAL_SIREN, LEGAL_ADDRESS et LEGAL_CONTACT_EMAIL.
 Les gabarits de l'accueil et des tutoriels sont dans src/, les articles dans articles.py.
 """
+import hashlib
 import json
 import os
 import re
@@ -30,6 +31,11 @@ PAGES = []
 Path("blog").mkdir(exist_ok=True)
 
 
+def v(chemin):
+    """Adresse d'un fichier suivie de l'empreinte de son contenu : une nouvelle page ne s'affiche jamais avec l'ancien style."""
+    return f"/{chemin}?v={hashlib.sha256(Path(chemin).read_bytes()).hexdigest()[:10]}"
+
+
 def insecables(html):
     """Espaces insécables de la typographie française, dans le texte seulement."""
     return re.sub(r">[^<]+", lambda m: re.sub(r" ([:;?!»])", "\u00a0\\1", m[0]).replace("« ", "«\u00a0"), html)
@@ -43,7 +49,7 @@ def page(nom, titre, desc, corps, type_="texte", scripts=(), donnees=None, css="
     contenu = insecables(contenu)
     onglet = titre if "Lokayi" in titre else f"{titre} · Lokayi"
     ld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n' if donnees else ""
-    js = "".join(f'<script src="/assets/{s}.js"></script>' for s in scripts)
+    js = "".join(f'<script src="{v(f"assets/{s}.js")}"></script>' for s in scripts)
     Path(nom).write_text(f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -63,7 +69,7 @@ def page(nom, titre, desc, corps, type_="texte", scripts=(), donnees=None, css="
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/gabarito-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">{css}
+<link rel="stylesheet" href="{v("style.css")}">{css}
 {ld}</head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -108,7 +114,7 @@ page("tutoriels.html", "Apprendre à utiliser Lokayi",
      "Tutoriels pas à pas : ajouter un immeuble, inviter un locataire, valider un loyer, signer une quittance, déclarer un paiement ou signaler une panne.",
      Path("src/tutoriels.html").read_text(encoding="utf-8")
      + f'<section class="band"><div class="in"><h2>Toutes les étapes par écrit</h2><div class="tlst">{etapes}</div><p class="gris" style="margin-top:34px">Écrans redessinés d\'après l\'application. Les noms, les numéros et les montants sont des exemples.</p></div></section>',
-     "large", ("ecrans", "tutoriels"), css='<link rel="stylesheet" href="/tutoriels.css">')
+     "large", ("ecrans", "tutoriels"), css=f'<link rel="stylesheet" href="{v("tutoriels.css")}">')
 
 page("blog.html", "Louer en Côte d'Ivoire, sans se tromper",
      "Avance et caution, quittance, bail, état des lieux, loyer en retard : des réponses courtes et des modèles à copier pour louer en Côte d'Ivoire.",
