@@ -75,10 +75,6 @@ def page(nom, titre, desc, corps, type_="texte", scripts=(), donnees=None, css="
 """, encoding="utf-8")
 
 
-def ecrire(sujet):
-    return f'mailto:{MAIL}?subject={sujet.replace(" ", "%20").replace("è", "%C3%A8")}'
-
-
 DESSINS = json.loads(Path("src/dessins.json").read_text(encoding="utf-8"))
 
 
@@ -88,15 +84,18 @@ def cartes(n, niveau="h3"):
         for a, d in list(zip(ARTICLES, DESSINS))[:n])
 
 
-if SORTIE:
-    ACCES = f'<p style="margin:16px auto 28px;font-size:19px">Installez Lokayi et faites votre demande d\'accès depuis l\'écran de connexion.</p><div class="ac" style="justify-content:center"><a class="bt l" href="{APPLE}">App Store</a><a class="bt l" href="{GOOGLE}">Google Play</a></div>'
-else:
-    ACCES = f'<p style="margin:16px auto 28px;font-size:19px">Lokayi arrive bientôt sur l\'App Store et Google Play. Écrivez-nous votre nom, votre numéro WhatsApp et le nombre de logements à gérer : votre accès sera étudié avant l\'ouverture.</p><div class="ac" style="justify-content:center"><a class="bt l" href="{ecrire("Demande d’accès Lokayi".replace("’", "%27"))}">Écrire pour demander un accès</a></div><p style="margin:22px auto 0;color:#CFE6DF">Vous êtes locataire ? C\'est votre propriétaire qui vous invite.</p>'
+# Base qui reçoit les demandes : Prod, sauf essai (ACCES_URL et ACCES_CLE). La clé est publique, comme dans l'application.
+API = json.loads(Path("src/api.json").read_text(encoding="utf-8"))
+api_url, api_cle = os.environ.get("ACCES_URL", API["url"]), os.environ.get("ACCES_CLE", API["cle"])
+INTRO = (f'Installez Lokayi depuis l\'<a href="{APPLE}">App Store</a> ou <a href="{GOOGLE}">Google Play</a>, et demandez votre accès ici.' if SORTIE
+         else "Lokayi arrive bientôt sur l'App Store et Google Play. Demandez votre accès dès maintenant.")
+ACCES = (Path("src/acces.html").read_text(encoding="utf-8").replace("@INTRO@", INTRO)
+         .replace("@URL@", api_url).replace("@CLE@", api_cle))
 
 accueil = Path("src/accueil.html").read_text(encoding="utf-8").replace("@CARTES@", cartes(3)).replace("@ACCES@", ACCES)
 page("index.html", "Lokayi : gestion locative en Côte d'Ivoire",
      "Suivez les loyers, éditez les quittances et échangez avec vos locataires depuis votre téléphone. Pour les propriétaires et locataires de Côte d'Ivoire.",
-     accueil, "large", ("ecrans", "accueil"),
+     accueil, "large", ("ecrans", "accueil", "acces"),
      {"@context": "https://schema.org", "@graph": [
          {"@type": "Organization", "@id": URL + "#org", "name": "Lokayi", "url": URL, "logo": URL + "assets/logo-mark.png", "email": MAIL},
          {"@type": "WebSite", "name": "Lokayi", "url": URL, "inLanguage": "fr", "publisher": {"@id": URL + "#org"}}]})
