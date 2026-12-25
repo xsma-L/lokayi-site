@@ -76,7 +76,10 @@ l:[
 ["Suivre sa demande",[["acc","dms","Touchez « Mes demandes »."],["dmds","","« Envoyé » : votre propriétaire a reçu la demande.",{},{ok:1}],["dmds","","« En cours » : il s'en occupe. Vous recevez une notification.",{},{ok:1,st:1}],["dmds","","« Résolu » : la réparation est faite.",{},{ok:1,st:2}]]],
 ["Lire les annonces",[["acc","tnot","Touchez « Notifs », en bas de l'écran."],["nots","","Les annonces de votre propriétaire arrivent ici, avec vos paiements validés."]]],
 ["Envoyer un message",[["acc","tmsg","Touchez « Messages »."],["msg","txt","Écrivez votre message.",{txt:TXT}],["msg","mic","Touchez la flèche pour l'envoyer.",{env:1}],["msg","mic","Vous préférez parler ? Touchez le micro, puis parlez.",{rec:1}],["msg","mic","Touchez la flèche pour envoyer votre vocal.",{fin:1}],["msg","img","Pour envoyer une photo, touchez l'image à gauche."],["msg","","Écrit, vocal ou photo : votre propriétaire reçoit tout au même endroit."]]]]};
-const m=s=>(s/60|0)+":"+String(Math.round(s)%60).padStart(2,"0"),dur=e=>Math.max(3.4,1.4+e[2].split(" ").length/2.5),dch=c=>c[1].reduce((a,e)=>a+dur(e),0);
+const m=s=>(s/60|0)+":"+String(Math.round(s)%60).padStart(2,"0"),dur=e=>Math.max(3.4,1.4+e[2].split(" ").length/2.5),son=new Audio(),VX=window.VOIX||{};
+son.preload="auto";let muet=false;
+// Avec la voix, chaque étape dure le temps de sa phrase ; sans elle, le temps de la lire.
+const voix=(x=r,k=c)=>VX[x+k],debut=(x,k,i)=>voix(x,k)?voix(x,k).d[i]:C[x][k][1].slice(0,i).reduce((a,y)=>a+dur(y),0),dee=i=>debut(r,c,i+1)-debut(r,c,i),dch=(x,k)=>debut(x,k,C[x][k][1].length);
 const calme=matchMedia("(prefers-reduced-motion: reduce)");
 let r="p",c=0,e=0,u=0,run=0,last=0,cle="",de=null,vers=null;
 const etat=()=>{let s={};C[r][c][1].slice(0,e).forEach(x=>{Object.assign(s,x[3]);});return s};
@@ -91,17 +94,19 @@ const pose=()=>{const x=C[r][c][1][e],s=base(),fx=x[3]||{},tape=1.35,g=u>=tape;l
  const o=de||[250,560],q=vers||o,p=calme.matches?1:Math.min(1,Math.max(0,(u-.25)/.85)),w=p*p*(3-2*p),X=o[0]+(q[0]-o[0])*w,Y=o[1]+(q[1]-o[1])*w;
  $("cur").style.transform=`translate(${X-3}px,${Y-3}px) scale(${u>1.2&&u<1.5&&x[1]?.84:1})`;$("cur").style.opacity=x[1]?1:.0;
  const h=(u-1.2)/.6;$("ond").style.transform=`translate(${X}px,${Y}px) scale(${.35+Math.max(0,h)*.8})`;$("ond").style.opacity=x[1]&&h>0&&h<1?1-h:0;
- const f=C[r][c][1].slice(0,e).reduce((a,y)=>a+dur(y),0)+u;$("bar").style.width=Math.min(100,f/dch(C[r][c])*100)+"%"};
+ $("bar").style.width=Math.min(100,(debut(r,c,e)+u)/dch(r,c)*100)+"%"};
+const caler=()=>{const v=voix();if(!v){son.pause();return}if(son.dataset.f!==v.f){son.dataset.f=v.f;son.src=v.f}son.muted=muet;const t=debut(r,c,e)+u,p=()=>{if(Math.abs(son.currentTime-t)>.05)son.currentTime=t};son.readyState?p():son.addEventListener("loadedmetadata",p,{once:true});if(run)son.play().catch(x=>{if(x.name!=="AbortError")stop()})};
 const liste=()=>{$("leg").textContent=C[r][c][1][e][2];[...$("ch").children].forEach((l,i)=>l.firstChild.setAttribute("aria-current",i===c));[...$("et").children].forEach((l,i)=>l.firstChild.setAttribute("aria-current",i===e))};
 const etapes=()=>$("et").innerHTML=C[r][c][1].map((x,i)=>`<li><button data-i="${i}"><b>${i+1}</b><span>${x[2]}</span></button></li>`).join("");
-const va=(nc,ne,t=0)=>{const ch=nc!==c;de=ch?null:vers||de;c=nc;e=ne;u=t;cle="";vers=null;if(ch)etapes();liste();pose()};
-const stop=()=>{run=0;$("lire").textContent="Lire"};
-const tic=n=>{if(!run)return;u+=Math.min(.1,(n-last)/1000);last=n;if(u>=dur(C[r][c][1][e])){if(e<C[r][c][1].length-1)va(c,e+1);else if(c<C[r].length-1)va(c+1,0);else{stop();return}}pose();requestAnimationFrame(tic)};
-const role=x=>{stop();r=x;$("bp").setAttribute("aria-pressed",x==="p");$("bl").setAttribute("aria-pressed",x==="l");$("ch").innerHTML=C[r].map((k,i)=>`<li><button data-i="${i}">${k[0]}<span>${m(dch(k))}</span></button></li>`).join("");c=-1;va(0,0,1.15)};
+const va=(nc,ne,t=0,suite=0)=>{const ch=nc!==c;de=ch?null:vers||de;c=nc;e=ne;u=t;cle="";vers=null;if(ch)etapes();liste();pose();if(run&&!suite)caler()};
+const stop=()=>{run=0;son.pause();$("lire").textContent="Lire"};
+const tic=n=>{if(!run)return;if(voix()&&!son.error){if(son.readyState>1&&!son.seeking)u=son.ended?dee(e):Math.max(0,son.currentTime-debut(r,c,e))}else u+=Math.min(.1,(n-last)/1000);last=n;if(u>=dee(e)-(e===C[r][c][1].length-1?.05:0)){if(e<C[r][c][1].length-1)va(c,e+1,0,1);else if(c<C[r].length-1)va(c+1,0);else{stop();return}}pose();requestAnimationFrame(tic)};
+const role=x=>{stop();r=x;$("bp").setAttribute("aria-pressed",x==="p");$("bl").setAttribute("aria-pressed",x==="l");$("ch").innerHTML=C[r].map((k,i)=>`<li><button data-i="${i}">${k[0]}<span>${m(dch(x,i))}</span></button></li>`).join("");c=-1;va(0,0,1.15)};
 $("bp").onclick=()=>role("p");$("bl").onclick=()=>role("l");
 $("ch").onclick=x=>{const t=x.target.closest("button");if(t){va(+t.dataset.i,0);if(!run)$("lire").click()}};
 $("et").onclick=x=>{const t=x.target.closest("button");if(t){va(c,+t.dataset.i,run?0:1.15)}};
-$("lire").onclick=()=>{if(run)return stop();run=1;last=performance.now();$("lire").textContent="Pause";requestAnimationFrame(tic)};
+$("lire").onclick=()=>{if(run)return stop();if(e===C[r][c][1].length-1&&u>=dee(e)-.1)va(c,0);else if(u===1.15)u=0;run=1;last=performance.now();$("lire").textContent="Pause";caler();requestAnimationFrame(tic)};
+$("voix").onclick=()=>{muet=!muet;son.muted=muet;$("voix").setAttribute("aria-pressed",!muet)};
 $("ap").onclick=()=>{if(e<C[r][c][1].length-1)va(c,e+1,run?0:1.15);else if(c<C[r].length-1)va(c+1,0,run?0:1.15)};
 $("av").onclick=()=>{if(e)va(c,e-1,run?0:1.15);else if(c)va(c-1,0,run?0:1.15)};
 const ro=new ResizeObserver(()=>{cle="";pose()});// #locataire, #proprietaire, ou le titre d'un chapitre : #ajouter-un-immeuble
