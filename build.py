@@ -114,7 +114,7 @@ page("tutoriels.html", "Apprendre à utiliser Lokayi",
      "Tutoriels pas à pas : ajouter un immeuble, inviter un locataire, valider un loyer, signer une quittance, déclarer un paiement ou signaler une panne.",
      Path("src/tutoriels.html").read_text(encoding="utf-8")
      + f'<section class="band"><div class="in"><h2>Toutes les étapes par écrit</h2><div class="tlst">{etapes}</div><p class="gris" style="margin-top:34px">Écrans redessinés d\'après l\'application. Les noms, les numéros et les montants sont des exemples.</p></div></section>',
-     "large", ("ecrans", "voix", "tutoriels"), css=f'<link rel="stylesheet" href="{v("tutoriels.css")}">')
+     "large", ("ecrans", "voix", "tutoriels", "mobile"), css=f'<link rel="stylesheet" href="{v("tutoriels.css")}">')
 
 page("blog.html", "Louer en Côte d'Ivoire, sans se tromper",
      "Avance et caution, quittance, bail, état des lieux, loyer en retard : des réponses courtes et des modèles à copier pour louer en Côte d'Ivoire.",

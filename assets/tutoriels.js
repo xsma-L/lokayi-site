@@ -76,6 +76,7 @@ l:[
 ["Suivre sa demande",[["acc","dms","Touchez « Mes demandes »."],["dmds","","« Envoyé » : votre propriétaire a reçu la demande.",{},{ok:1}],["dmds","","« En cours » : il s'en occupe. Vous recevez une notification.",{},{ok:1,st:1}],["dmds","","« Résolu » : la réparation est faite.",{},{ok:1,st:2}]]],
 ["Lire les annonces",[["acc","tnot","Touchez « Notifs », en bas de l'écran."],["nots","","Les annonces de votre propriétaire arrivent ici, avec vos paiements validés."]]],
 ["Envoyer un message",[["acc","tmsg","Touchez « Messages »."],["msg","txt","Écrivez votre message.",{txt:TXT}],["msg","mic","Touchez la flèche pour l'envoyer.",{env:1}],["msg","mic","Vous préférez parler ? Touchez le micro, puis parlez.",{rec:1}],["msg","mic","Touchez la flèche pour envoyer votre vocal.",{fin:1}],["msg","img","Pour envoyer une photo, touchez l'image à gauche."],["msg","","Écrit, vocal ou photo : votre propriétaire reçoit tout au même endroit."]]]]};
+window.TS=S;window.TC=C; // repris par le lecteur du téléphone (mobile.js)
 const m=s=>(s/60|0)+":"+String(Math.round(s)%60).padStart(2,"0"),dur=e=>Math.max(3.4,1.4+e[2].split(" ").length/2.5),son=new Audio(),VX=window.VOIX||{};
 son.preload="auto";let muet=false;
 // Avec la voix, chaque étape dure le temps de sa phrase ; sans elle, le temps de la lire.
