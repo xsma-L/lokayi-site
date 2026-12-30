@@ -21,7 +21,7 @@ MAJ = "25 décembre 2026"
 JOUR = "2026-12-25"
 URL = "https://lokayi.app/"
 # À passer à True le jour où l'application est disponible sur les deux stores.
-SORTIE = False
+SORTIE = True
 APPLE = "https://apps.apple.com/app/id6830664876"
 GOOGLE = "https://play.google.com/store/apps/details?id=com.lokayi.app"
 lien_mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
