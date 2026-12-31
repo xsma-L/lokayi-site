@@ -1,8 +1,8 @@
 // Tutoriels sur téléphone : de grands boutons dans l'ordre à suivre, puis la vidéo sur tout l'écran.
 {
 const A=document.getElementById("mob"),q=s=>A.querySelector(s),pv=q(".pv"),C=window.TC,V=window.VOIX||{},petit=matchMedia("(max-width:720px)"),calme=matchMedia("(prefers-reduced-motion:reduce)");
-const D_={cle:"M15 9a4 4 0 11-8 0 4 4 0 018 0zM11 13v8M11 17h3M11 21h3",jour:"M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15h6",carte:"M3 6h18v13H3zM3 10h18M7 15h4",plusqui:"M13 8a4 4 0 11-8 0 4 4 0 018 0zM2 21a7 7 0 0114 0M19 7v6M16 10h6",signe:"M4 17c3-9 6-9 5-3s3 4 5 1 3 0 6 0M4 21h16",annonce:"M4 10v4h4l9 5V5l-9 5zM20 9v6",deux:"M12 8a4 4 0 11-8 0 4 4 0 018 0zM1 21a7 7 0 0114 0M16 4a4 4 0 010 8M18 15a7 7 0 015 6",oeil:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM15 12a3 3 0 11-6 0 3 3 0 016 0z"};
-const DESSIN={p:["qui","cle","imm","maison","jour","carte","plusqui","signe","outil","annonce","deux"],l:["qui","carte","recu","outil","oeil","cloche","micro"]};
+const D_={crayon:"M4 20l1-5L16 4l4 4L9 19zM13 7l4 4",billet:"M2 7h20v11H2zM15 12.500a3 3 0 11-6 0 3 3 0 016 0zM5 10v0M19 15v0",avance:"M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M8 15.500l3 3 5-5",cle:"M15 9a4 4 0 11-8 0 4 4 0 018 0zM11 13v8M11 17h3M11 21h3",jour:"M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15h6",carte:"M3 6h18v13H3zM3 10h18M7 15h4",plusqui:"M13 8a4 4 0 11-8 0 4 4 0 018 0zM2 21a7 7 0 0114 0M19 7v6M16 10h6",signe:"M4 17c3-9 6-9 5-3s3 4 5 1 3 0 6 0M4 21h16",annonce:"M4 10v4h4l9 5V5l-9 5zM20 9v6",deux:"M12 8a4 4 0 11-8 0 4 4 0 018 0zM1 21a7 7 0 0114 0M16 4a4 4 0 010 8M18 15a7 7 0 015 6",oeil:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM15 12a3 3 0 11-6 0 3 3 0 016 0z"};
+const DESSIN={p:["qui","cle","imm","maison","jour","carte","plusqui","crayon","signe","billet","outil","annonce","deux"],l:["qui","carte","avance","recu","outil","oeil","cloche","micro"]};
 const son=new Audio();son.preload="auto";
 let r="p",c=0,t=0,run=0,last=0,e=-1,cle="",X=150,Y=315,X0=150,Y0=315,attendu=0,bouton=null;
 const borne=(m,a,z)=>Math.min(z,Math.max(a,m)),L=()=>C[r][c][1],voix=()=>V[r+c],dur=x=>Math.max(3.4,1.4+x[2].split(" ").length/2.5);

@@ -64,6 +64,10 @@ article{max-width:720px;margin:auto}article h1{font-size:clamp(34px,5vw,52px)}ar
 @media(max-width:800px){.tr3,.vi,.ad{grid-template-columns:minmax(0,1fr)}.bl{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.co2{grid-template-columns:minmax(0,1fr)}.co2 .tel{margin:auto;order:-1}}
 @media(max-width:560px){.sc{height:520px}.sc .fac{width:118%;left:-36%}.sc .tel{--z:.66;top:60px;right:-4px}.vd{aspect-ratio:4/4.2}.vd .tel{--z:.56;right:4%}.vd>div:first-child,.vd .tag{left:20px}.vd>div:first-child{width:44%}.vd h3{font-size:21px}}
 
+.plus3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:44px;padding-top:30px;border-top:1px solid var(--f)}.plus3 b{display:block;font:700 19px/1.25 Gabarito,sans-serif;margin-bottom:5px}.plus3 p{color:var(--g)}.plus3 p b{color:var(--e)}
+.vers{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:36px}.vers .v{color:var(--v)!important}
+@media(max-width:800px){.plus3{grid-template-columns:minmax(0,1fr)}}
+
 /* pages de texte */
 .texte{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 80px}.texte h1{font-size:clamp(34px,5vw,52px);margin-bottom:22px}.texte h2{font-size:27px;margin:40px 0 10px}.texte h3{font-size:20px;margin:26px 0 4px}.texte p{margin-top:14px}.texte ul,.texte ol{padding-left:22px}.texte li{margin:8px 0}.texte .bt{margin-top:12px}.maj{color:var(--g)}
 .chapo{font-size:20px}.fin-art{margin-top:44px;padding-top:20px;border-top:1px solid var(--f);font-size:15px;color:var(--g)}

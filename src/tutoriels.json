@@ -80,9 +80,22 @@
     "Puis son nom.",
     "Entrez son numéro WhatsApp. Vérifiez-le bien : c'est avec lui qu'il se connectera.",
     "Choisissez le premier loyer : au prorata, ou plein tarif.",
+    "A-t-il déjà payé ce mois-ci ? Touchez « Oui » : il le verra « Payé » dès sa connexion.",
+    "Vérifiez le montant et le moyen de paiement, puis signez la quittance.",
     "Touchez « Inviter par WhatsApp ».",
     "WhatsApp s'ouvre avec le message déjà écrit. Touchez Envoyer.",
     "Le logement attend maintenant la connexion de votre locataire."
+   ]
+  ],
+  [
+   "Corriger une invitation",
+   [
+    "Vous avez écrit un mauvais numéro ? Ouvrez le logement.",
+    "Touchez « Corriger ou renvoyer ».",
+    "Écrivez le bon numéro WhatsApp. Le reste est déjà rempli.",
+    "Touchez « Inviter par WhatsApp ». L'ancienne invitation est annulée.",
+    "Envoyez le message au bon numéro.",
+    "Pour tout arrêter, touchez « Annuler l'invitation » : le logement redevient libre."
    ]
   ],
   [
@@ -95,6 +108,21 @@
     "Signez avec le doigt dans le cadre.",
     "Touchez « Signer et générer la quittance ».",
     "La quittance est prête, et votre locataire est prévenu."
+   ]
+  ],
+  [
+   "Déclarer un paiement reçu",
+   [
+    "Un locataire vous a payé directement ? Touchez « Paiements ».",
+    "Touchez « Déclarer un paiement ».",
+    "Choisissez le locataire qui a payé.",
+    "Choisissez le premier mois payé. Avec les flèches, vous pouvez remonter à un mois passé.",
+    "Touchez + pour ajouter des mois. Ici, trois : le total se calcule tout seul.",
+    "Indiquez comment vous avez été payé.",
+    "Corrigez la date si le paiement est plus ancien.",
+    "Signez une seule fois, pour toutes les quittances.",
+    "Touchez « Valider le paiement ».",
+    "Une quittance est créée pour chaque mois, et votre locataire est prévenu."
    ]
   ],
   [
@@ -152,6 +180,18 @@
     "Vérifiez le montant. Si vous avez payé une partie, corrigez-le.",
     "Touchez « J'ai payé ».",
     "Votre propriétaire est prévenu. Il vérifie, puis il valide."
+   ]
+  ],
+  [
+   "Payer plusieurs mois d'avance",
+   [
+    "Votre mois est déjà payé ? Touchez « Payer d'avance ».",
+    "Touchez + pour ajouter des mois, jusqu'à douze. Ici, trois.",
+    "Vous pouvez aussi toucher le chiffre et l'écrire.",
+    "Vérifiez la période et le total, puis choisissez le moyen que vous avez utilisé.",
+    "L'argent est envoyé ? Touchez « J'ai payé ».",
+    "Votre propriétaire est prévenu. Il confirme une seule fois pour tous les mois.",
+    "Vous recevez une quittance par mois, marquée « Payé d'avance »."
    ]
   ],
   [

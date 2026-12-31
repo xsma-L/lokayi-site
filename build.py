@@ -22,6 +22,8 @@ JOUR = "2026-12-25"
 URL = "https://lokayi.app/"
 # À passer à True le jour où l'application est disponible sur les deux stores.
 SORTIE = True
+# Version affichée sur le site : à changer quand elle est sortie sur les deux stores.
+VERSION = "1.0.2"
 APPLE = "https://apps.apple.com/app/id6830664876"
 GOOGLE = "https://play.google.com/store/apps/details?id=com.lokayi.app"
 lien_mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
@@ -75,7 +77,7 @@ def page(nom, titre, desc, corps, type_="texte", scripts=(), donnees=None, css="
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header><div class="in"><a class="lg" href="/"><img src="/assets/logo-mark.png" alt="" width="38" height="38">Lokayi</a><nav aria-label="Navigation principale"><a href="/tutoriels.html">Tutoriels</a><a href="/#locataires">Locataires</a><a href="/blog.html">Blog</a><a href="/support.html">Aide</a></nav><a class="bt l" href="/#acces">Demander un accès</a></div></header>
 {contenu}
-<footer class="band" style="padding-block:36px"><div class="in"><div><b style="font:800 24px Gabarito,sans-serif;color:#fff">Lokayi</b><br>Gérez. Payez. Habitez.</div><nav aria-label="Informations légales"><a href="/support.html">Aide et contact</a><a href="/confidentialite.html">Confidentialité</a><a href="/conditions.html">Conditions</a><a href="/suppression-compte.html">Supprimer mon compte</a><a href="/mentions-legales.html">Mentions légales</a></nav></div></footer>
+<footer class="band" style="padding-block:36px"><div class="in"><div><b style="font:800 24px Gabarito,sans-serif;color:#fff">Lokayi</b><br>Gérez. Payez. Habitez.<br><small>Application : version {VERSION}</small></div><nav aria-label="Informations légales"><a href="/support.html">Aide et contact</a><a href="/confidentialite.html">Confidentialité</a><a href="/conditions.html">Conditions</a><a href="/suppression-compte.html">Supprimer mon compte</a><a href="/mentions-legales.html">Mentions légales</a></nav></div></footer>
 {js}</body>
 </html>
 """, encoding="utf-8")
@@ -98,7 +100,11 @@ INTRO = (f'Installez Lokayi depuis l\'<a href="{APPLE}">App Store</a> ou <a href
 ACCES = (Path("src/acces.html").read_text(encoding="utf-8").replace("@INTRO@", INTRO)
          .replace("@URL@", api_url).replace("@CLE@", api_cle))
 
-accueil = Path("src/accueil.html").read_text(encoding="utf-8").replace("@CARTES@", cartes(3)).replace("@ACCES@", ACCES)
+TUTOS = json.loads(Path("src/tutoriels.json").read_text(encoding="utf-8"))
+STORES = f'<div class="vers"><a class="bt" href="{APPLE}">Installer sur iPhone</a><a class="bt v" href="{GOOGLE}">Installer sur Android</a><span class="gris">Version {VERSION}</span></div>' if SORTIE else ""
+accueil = (Path("src/accueil.html").read_text(encoding="utf-8").replace("@CARTES@", cartes(3)).replace("@ACCES@", ACCES)
+           .replace("@VERSION@", VERSION).replace("@STORES@", STORES)
+           .replace("@NP@", str(len(TUTOS["p"]))).replace("@NL@", str(len(TUTOS["l"]))))
 page("index.html", "Lokayi : gestion locative en Côte d'Ivoire",
      "Suivez les loyers, éditez les quittances et échangez avec vos locataires depuis votre téléphone. Pour les propriétaires et locataires de Côte d'Ivoire.",
      accueil, "large", ("ecrans", "accueil", "acces"),
@@ -106,12 +112,11 @@ page("index.html", "Lokayi : gestion locative en Côte d'Ivoire",
          {"@type": "Organization", "@id": URL + "#org", "name": "Lokayi", "url": URL, "logo": URL + "assets/logo-mark.png", "email": MAIL},
          {"@type": "WebSite", "name": "Lokayi", "url": URL, "inLanguage": "fr", "publisher": {"@id": URL + "#org"}}]})
 
-TUTOS = json.loads(Path("src/tutoriels.json").read_text(encoding="utf-8"))
 etapes = "".join(
     f'<div><h3>{t}</h3>' + "".join(f'<details><summary>{c}</summary><ol>{"".join(f"<li>{e}</li>" for e in es)}</ol></details>' for c, es in TUTOS[k]) + "</div>"
     for k, t in (("p", "Propriétaire"), ("l", "Locataire")))
 page("tutoriels.html", "Apprendre à utiliser Lokayi",
-     "Tutoriels pas à pas : ajouter un immeuble, inviter un locataire, valider un loyer, signer une quittance, déclarer un paiement ou signaler une panne.",
+     "Tutoriels pas à pas : ajouter un immeuble, inviter un locataire, corriger une invitation, valider un loyer, signer une quittance, payer d'avance ou signaler une panne.",
      Path("src/tutoriels.html").read_text(encoding="utf-8")
      + f'<section class="band"><div class="in"><h2>Toutes les étapes par écrit</h2><div class="tlst">{etapes}</div><p class="gris" style="margin-top:34px">Écrans redessinés d\'après l\'application. Les noms, les numéros et les montants sont des exemples.</p></div></section>',
      "large", ("ecrans", "voix", "tutoriels", "mobile"), css=f'<link rel="stylesheet" href="{v("tutoriels.css")}">')
@@ -201,6 +206,11 @@ page("support.html", "Aide et contact", "Réponses aux questions fréquentes et 
 <h3>Je suis locataire, comment m'inscrire ?</h3><p>C'est votre propriétaire qui vous invite depuis l'application. Vous vous connectez ensuite avec le numéro WhatsApp qu'il a indiqué, et un code reçu par WhatsApp.</p>
 <h3>Le locataire paie-t-il l'application ?</h3><p>Non, jamais.</p>
 <h3>Puis-je payer mon loyer dans l'application ?</h3><p>Vous payez comme d'habitude, par Mobile Money ou en espèces, puis vous déclarez le paiement. Votre propriétaire le valide et la quittance est créée.</p>
+<h3>Puis-je payer plusieurs mois d'avance ?</h3><p>Oui, jusqu'à 12 mois. Touchez « Payer d'avance » ou « Déclarer un paiement », puis choisissez le nombre de mois avec les boutons − et +. Vous recevez une quittance par mois.</p>
+<h3>Mon locataire m'a payé directement, comment l'enregistrer ?</h3><p>Touchez « Paiements », puis « Déclarer un paiement ». Choisissez le premier mois, même passé, et le nombre de mois. Vous pouvez le faire avant que le locataire ait activé son compte.</p>
+<h3>Je me suis trompé de numéro en invitant un locataire</h3><p>Ouvrez le logement et touchez « Corriger ou renvoyer ». Pour tout arrêter, touchez « Annuler l'invitation ».</p>
+<h3>Je ne reçois pas les notifications</h3><p>Si elles sont désactivées, l'application vous le signale sur l'écran d'accueil. Touchez « Ouvrir les réglages », puis autorisez les notifications de Lokayi.</p>
+<h3>Quelle version de l'application dois-je avoir ?</h3><p>La dernière est la version {VERSION}. Pour l'installer, ouvrez Lokayi dans l'<a href="{APPLE}">App Store</a> ou sur <a href="{GOOGLE}">Google Play</a>, puis touchez « Mettre à jour ».</p>
 <h3>Comment supprimer mon compte ?</h3><p>Suivez les étapes de la page <a href="suppression-compte.html">Supprimer mon compte</a>.</p>""")
 
 page("mentions-legales.html", "Mentions légales", "Éditeur et hébergeur du site et de l'application Lokayi.", f"""
